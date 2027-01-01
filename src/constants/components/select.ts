@@ -73,6 +73,22 @@ export enum syncPlanKey {
     sameDoc
 }
 
+export enum dailyNotesModeKey {
+    subDoc = "subDoc",
+    appendBlock = "appendBlock"
+}
+
+export const DAILY_NOTES_MODE_OPTIONS: IOptions = [
+    {
+        key: dailyNotesModeKey.subDoc,
+        text: "每条 Memo 作为日记子文档"
+    },
+    {
+        key: dailyNotesModeKey.appendBlock,
+        text: "以块追加进日记正文"
+    }
+]
+
 export const SYNC_PLAN_OPTIONS: IOptions = [
     {
         key: syncPlanKey.dailyNotes,

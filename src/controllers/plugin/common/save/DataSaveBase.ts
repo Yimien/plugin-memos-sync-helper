@@ -14,6 +14,7 @@ import {contentsType, CUSTOM_MEMO_ID, CUSTOM_MEMO_UID, deleteMode} from "@/const
 import {IContent, INewMemo} from "@/types/plugin";
 import {IResdoOperations, IResGetChildBlock} from "@/types/siyuan/api";
 import {memosSortKey, syncPlanKey} from "@/constants/components/select";
+import {resolveDailyNotesWriteStrategy} from "@/controllers/plugin/common/save/daily-notes-mode";
 import {DataHandleBase} from "@/controllers/plugin/common/handle/DataHandleBase";
 
 
@@ -374,6 +375,23 @@ export abstract class DataSaveBase {
         let parentPageId = await SiYuanApiService.getDocumentIdByHPath(notebookId, parentHpath);
         if (isEmptyValue(parentPageId)) {
             debugMessage(pluginConfigData.debug.isDebug, "日记文档创建失败", parentHpath);
+            return;
+        }
+
+        const writeStrategy = resolveDailyNotesWriteStrategy(
+            pluginConfigData.base.dailyNotesMode,
+            pluginConfigData.base.memosSort
+        );
+
+        if (writeStrategy === "appendBlock" || writeStrategy === "prependBlock") {
+            let title = `- ${newMemo.title}`;
+            let response: IResdoOperations[];
+            if (writeStrategy === "appendBlock") {
+                response = await appendBlock("markdown", title, parentPageId);
+            } else {
+                response = await prependBlock("markdown", title, parentPageId);
+            }
+            await this.saveBlocks(response, newMemo);
             return;
         }
 
