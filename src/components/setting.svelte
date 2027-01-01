@@ -6,7 +6,9 @@
 
     import {panelKey, PANELS} from "@/constants/components/panels";
     import {itemType} from "@/constants/components/input";
-    import {MEMOS_SORT_OPTIONS, CHECK_SYNC_MEMOS_OPTIONS, SYNC_PLAN_OPTIONS, VERSION_OPTIONS, TAG_FILTER_OPTIONS, IMGBED_RESOURCE_OPTIONS, syncPlanKey, tagFilterKey} from "@/constants/components/select";
+    import {MEMOS_SORT_OPTIONS, CHECK_SYNC_MEMOS_OPTIONS, SYNC_PLAN_OPTIONS,
+        DAILY_NOTES_MODE_OPTIONS,
+        dailyNotesModeKey, VERSION_OPTIONS, TAG_FILTER_OPTIONS, IMGBED_RESOURCE_OPTIONS, syncPlanKey, tagFilterKey} from "@/constants/components/select";
     import {API_VERSION} from "@/constants/memos";
 
     import {IOptions} from "@/types/components/item.d";
@@ -34,7 +36,8 @@
     let docPathIsRequired = false; // 文档路径是否必须
     let docPathText = ""; // 文档路径的说明文字
 
-    let showUseTemplate = false; // 开关：使用模板
+    let showUseTemplate = false;
+    let showDailyNotesMode = false; // 开关：使用模板
 
     // let subjectPathIsShow = true; // 主题路径是否显示
     let videoFormatsIsShow = true; // 需要优化的视频格式
@@ -57,6 +60,7 @@
                 docPathIsShow = true;
                 docPathIsRequired = false;
                 showUseTemplate = true;
+                showDailyNotesMode = true;
                 docPathText = "支持日期格式模板变量，与思源笔记设置一致";
                 break;
             case syncPlanKey.singleDoc:
@@ -65,6 +69,7 @@
                 docPathIsShow = true;
                 docPathIsRequired = false;
                 showUseTemplate = false;
+                showDailyNotesMode = false;
                 docPathText = "将同步数据保存在指定路径的文档下级"
                 break;
             case syncPlanKey.sameDoc:
@@ -73,10 +78,12 @@
                 docPathIsShow = true;
                 docPathIsRequired = true;
                 showUseTemplate = false;
+                showDailyNotesMode = false;
                 docPathText = "将同步数据保存在指定路径的文档中"
                 break;
             default:
                 syncPlanText = '';
+                showDailyNotesMode = false;
         }
 
         // subjectPathIsShow = config.advanced.isHandleBacklinks;
@@ -188,6 +195,25 @@
                     options={SYNC_PLAN_OPTIONS}
                     on:changed={e => {
                         config.base.syncPlan = e.detail.value;
+                        updated();
+                    }
+                }
+            />
+        </Item>
+
+        <Item
+                title="Daily Notes 写入方式"
+                text="选择每条 Memo 作为日记子文档，或以块形式直接追加进日记正文"
+                isShow={showDailyNotesMode}
+        >
+            <Input
+                    slot="input"
+                    type={itemType.select}
+                    settingKey="dailyNotesMode"
+                    settingValue={config.base.dailyNotesMode || dailyNotesModeKey.subDoc}
+                    options={DAILY_NOTES_MODE_OPTIONS}
+                    on:changed={e => {
+                        config.base.dailyNotesMode = e.detail.value;
                         updated();
                     }
                 }

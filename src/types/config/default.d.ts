@@ -16,6 +16,10 @@ export interface IBase {
      */
     syncPlan: number,
     /**
+     * Daily Notes 写入方式
+     */
+    dailyNotesMode?: string,
+    /**
      * 笔记本
      */
     notebook: string,

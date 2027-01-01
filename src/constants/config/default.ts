@@ -1,6 +1,6 @@
 import {IConfig} from "@/types/config/default";
 
-import {memosSortKey, checkSyncMemosKey, syncPlanKey, tagFilterKey} from "@/constants/components/select"
+import {memosSortKey, checkSyncMemosKey, syncPlanKey, dailyNotesModeKey, tagFilterKey} from "@/constants/components/select"
 import {DEFAULT_VERSION} from "@/constants/memos";
 
 export const DEFAULT_CONFIG: IConfig = {
@@ -9,6 +9,7 @@ export const DEFAULT_CONFIG: IConfig = {
         host: "",
         token: "",
         syncPlan: syncPlanKey.dailyNotes,
+        dailyNotesMode: dailyNotesModeKey.subDoc,
         notebook: "",
         docPath: "",
         useTemplate: false,
